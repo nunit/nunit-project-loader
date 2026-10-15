@@ -2,7 +2,7 @@
 #tool nuget:?package=NUnit.ConsoleRunner.NetCore&version=4.0.0-beta.2.3
 
 // Load the recipe 
-#load nuget:?package=NUnit.Cake.Recipe&version=2.0.0-beta.4.2
+#load nuget:?package=NUnit.Cake.Recipe&version=2.0.0-beta.5
 // Comment out above line and uncomment below for local tests of recipe changes
 //#load ../NUnit.Cake.Recipe/src/NUnit.Cake.Recipe/content/*.cake
 
@@ -14,11 +14,11 @@ static readonly ExtensionSpecifier[] AGENTS = [
 // StandardRunners is used as the default setting for our tests,
 // since the standard runner can execute all of them
 static readonly IPackageTestRunner[] StandardRunners = [
-	new NUnitConsoleRunner("NUnit.ConsoleRunner", "4.0.0-beta.2.3") { Dependencies = AGENTS } ];
+    new NUnitConsoleRunner("NUnit.ConsoleRunner", "4.0.0-beta.2.3") { Dependencies = AGENTS } ];
 
 static readonly IPackageTestRunner[] NetCoreRunners = [
-	new NUnit3NetCoreConsoleRunner("NUnit.ConsoleRunner.NetCore", "4.0.0-beta.2.3",
-		"tools/net8.0/any/nunit-netcore-console.dll") { Dependencies = AGENTS } ];
+    new NUnit3NetCoreConsoleRunner("NUnit.ConsoleRunner.NetCore", "4.0.0-beta.2.3",
+        "tools/net8.0/any/nunit-netcore-console.dll") { Dependencies = AGENTS } ];
 
 // For .NET Core tests, we override the default and use AllRunners,
 // since both the standard and netcore runners can execute them.

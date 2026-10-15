@@ -87,14 +87,14 @@ namespace NUnit.Engine.Services.ProjectLoaders
                 }
 
                 if (basePath != ProjectPath)
-                    package.Settings.Add(SettingDefinitions.BasePath.WithValue(basePath));
-                package.Settings.Add(SettingDefinitions.ConfigurationFile.WithValue(configFile));
+                    package.AddSetting(SettingDefinitions.BasePath.WithValue(basePath), false);
+                package.AddSetting(SettingDefinitions.ConfigurationFile.WithValue(configFile), false);
                 if (binpath != null)
-                    package.Settings.Add(SettingDefinitions.PrivateBinPath.WithValue(binpath));
+                    package.AddSetting(SettingDefinitions.PrivateBinPath.WithValue(binpath), false);
                 if (binpathtype != null && binpathtype.ToLower() == BINPATH_AUTO)
-                    package.Settings.Add(SettingDefinitions.AutoBinPath.WithValue(true));
+                    package.AddSetting(SettingDefinitions.AutoBinPath.WithValue(true), false);
                 if (runtime != null)
-                    package.Settings.Add(SettingDefinitions.RequestedRuntimeFramework.WithValue(runtime));
+                    package.AddSetting(SettingDefinitions.RequestedRuntimeFramework.WithValue(runtime), false);
             }
 
             return package;
