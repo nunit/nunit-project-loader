@@ -1,28 +1,19 @@
-#tool nuget:?package=NUnit.ConsoleRunner&version=4.0.0-beta.2.3
-#tool nuget:?package=NUnit.ConsoleRunner.NetCore&version=4.0.0-beta.2.3
+#tool nuget:?package=NUnit.ConsoleRunner&version=4.0.0-beta.5
 
 // Load the recipe 
-#load nuget:?package=NUnit.Cake.Recipe&version=2.0.0-beta.4.2
+#load nuget:?package=NUnit.Cake.Recipe&version=2.0.0-beta.6
 // Comment out above line and uncomment below for local tests of recipe changes
-//#load ../NUnit.Cake.Recipe/src/NUnit.Cake.Recipe/content/*.cake
+//#load ../NUnit.Cake.Recipe/recipe/*.cake
 
 static readonly ExtensionSpecifier[] AGENTS = [
-    new("NUnit.Extension.Net462PluggableAgent", "nunit-extension-net462-pluggable-agent", "4.1.1"),
-    new("NUnit.Extension.Net80PluggableAgent", "nunit-extension-net80-pluggable-agent", "4.1.1"),
-    new("NUnit.Extension.Net90PluggableAgent", "nunit-extension-net90-pluggable-agent", "4.1.1") ];
+    new("NUnit.Extension.Net462PluggableAgent", "nunit-extension-net462-pluggable-agent", "4.1.2"),
+    new("NUnit.Extension.Net80PluggableAgent", "nunit-extension-net80-pluggable-agent", "4.1.3"),
+    new("NUnit.Extension.Net90PluggableAgent", "nunit-extension-net90-pluggable-agent", "4.1.2") ];
 
-// StandardRunners is used as the default setting for our tests,
-// since the standard runner can execute all of them
+// The standard console runs every package test. The .NET console (NUnit4DotNetRunner)
+// is left out until nunit/NUnit.Cake.Recipe#142 is fixed.
 static readonly IPackageTestRunner[] StandardRunners = [
-	new NUnitConsoleRunner("NUnit.ConsoleRunner", "4.0.0-beta.2.3") { Dependencies = AGENTS } ];
-
-static readonly IPackageTestRunner[] NetCoreRunners = [
-	new NUnit3NetCoreConsoleRunner("NUnit.ConsoleRunner.NetCore", "4.0.0-beta.2.3",
-		"tools/net8.0/any/nunit-netcore-console.dll") { Dependencies = AGENTS } ];
-
-// For .NET Core tests, we override the default and use AllRunners,
-// since both the standard and netcore runners can execute them.
-var AllRunners =  new List<IPackageTestRunner>( StandardRunners.Concat(NetCoreRunners) ).ToArray();
+    new NUnitConsoleRunner("NUnit.ConsoleRunner", "4.0.0-beta.5") { Dependencies = AGENTS } ];
 
 // Initialize BuildSettings
 BuildSettings.Initialize(
@@ -43,7 +34,7 @@ var SingleAssembly_AllTestsPass = new PackageTest (1, "SingleAssembly_AllTestsPa
 	Arguments = "../../PassingAssembly.nunit",
 	ExpectedResult = new ExpectedResult("Passed") {
 		Total = 4, Passed = 4, Failed = 0, Warnings = 0, Inconclusive = 0, Skipped = 0,
-		Assemblies = new[] { new ExpectedAssemblyResult("test-lib-1.dll", "net-4.6.2") } }
+		Assemblies = new[] { new ExpectedAssemblyResult("test-lib-1.dll", ".NETFramework,Version=v4.6.2") } }
 };
 
 var SingleAssembly_SomeTestsFail = new PackageTest (1, "SingleAssembly_SomeTestsFail")
@@ -52,7 +43,7 @@ var SingleAssembly_SomeTestsFail = new PackageTest (1, "SingleAssembly_SomeTests
     Arguments = "../../FailingAssembly.nunit",
     ExpectedResult = new ExpectedResult("Failed") {
 		Total = 9, Passed = 4, Failed = 2, Warnings = 0, Inconclusive = 1, Skipped = 2,
-		Assemblies = new[] { new ExpectedAssemblyResult("test-lib-2.dll", "net-4.6.2") } }
+		Assemblies = new[] { new ExpectedAssemblyResult("test-lib-2.dll", ".NETFramework,Version=v4.6.2") } }
 };
 
 var BothAssembliesTogether = new PackageTest (1, "BothAssembliesTogether")
@@ -62,8 +53,8 @@ var BothAssembliesTogether = new PackageTest (1, "BothAssembliesTogether")
     ExpectedResult = new ExpectedResult("Failed") {
 		Total = 13, Passed = 8, Failed = 2, Warnings = 0, Inconclusive = 1, Skipped = 2,
 		Assemblies = new[] {
-			new ExpectedAssemblyResult("test-lib-1.dll", "net-4.6.2"),
-			new ExpectedAssemblyResult("test-lib-2.dll", "net-4.6.2") } }
+			new ExpectedAssemblyResult("test-lib-1.dll", ".NETFramework,Version=v4.6.2"),
+			new ExpectedAssemblyResult("test-lib-2.dll", ".NETFramework,Version=v4.6.2") } }
 };
 
 var SingleNetCoreAssembly_AllTestsPass = new PackageTest (1, "SingleNetCoreAssembly_AllTestsPass")
@@ -72,8 +63,7 @@ var SingleNetCoreAssembly_AllTestsPass = new PackageTest (1, "SingleNetCoreAssem
     Arguments = "../../PassingAssemblyNetCore.nunit",
     ExpectedResult = new ExpectedResult("Passed") {
 		Total = 4, Passed = 4, Failed = 0, Warnings = 0, Inconclusive = 0, Skipped = 0,
-		Assemblies = new[] { new ExpectedAssemblyResult("test-lib-1.dll", "netcore-6.0") } },
-	TestRunners = AllRunners
+		Assemblies = new[] { new ExpectedAssemblyResult("test-lib-1.dll", ".NETCoreApp,Version=v6.0") } }
 };
 
 var SingleNetCoreAssembly_SomeTestsFail = new PackageTest (1, "SingleNetCoreAssembly_SomeTestsFail")
@@ -82,8 +72,7 @@ var SingleNetCoreAssembly_SomeTestsFail = new PackageTest (1, "SingleNetCoreAsse
     Arguments = "../../FailingAssemblyNetCore.nunit",
     ExpectedResult = new ExpectedResult("Failed") {
 		Total = 9, Passed = 4, Failed = 2, Warnings = 0, Inconclusive = 1, Skipped = 2,
-		Assemblies = new[] { new ExpectedAssemblyResult("test-lib-2.dll", "netcore-6.0") } },
-	TestRunners = AllRunners
+		Assemblies = new[] { new ExpectedAssemblyResult("test-lib-2.dll", ".NETCoreApp,Version=v6.0") } }
 };
 
 var BothNetCoreAssembliesTogether = new PackageTest (1, "BothNetCoreAssembliesTogether")
@@ -93,9 +82,8 @@ var BothNetCoreAssembliesTogether = new PackageTest (1, "BothNetCoreAssembliesTo
     ExpectedResult = new ExpectedResult("Failed") {
 		Total = 13, Passed = 8, Failed = 2, Warnings = 0, Inconclusive = 1, Skipped = 2,
 		Assemblies = new[] {
-			new ExpectedAssemblyResult("test-lib-1.dll", "netcore-6.0"),
-			new ExpectedAssemblyResult("test-lib-2.dll", "netcore-6.0") } },
-	TestRunners = AllRunners
+			new ExpectedAssemblyResult("test-lib-1.dll", ".NETCoreApp,Version=v6.0"),
+			new ExpectedAssemblyResult("test-lib-2.dll", ".NETCoreApp,Version=v6.0") } }
 };
 
 var ListExtensions = new PackageTest(1, "ListExtensions")

@@ -1,5 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12224.181 stable
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "nunit-project-loader", "src\extension\nunit-project-loader.csproj", "{26270E99-C60E-4816-8342-D6BBCFFD4809}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "nunit-project-loader.tests", "src\tests\nunit-project-loader.tests.csproj", "{32A8075A-8DA8-49F8-9222-2DE7B4B6C98E}"
@@ -11,10 +14,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		build.cake = build.cake
 		build.ps1 = build.ps1
 		build.sh = build.sh
+		Directory.Packages.props = Directory.Packages.props
 		FailingAssembly.nunit = FailingAssembly.nunit
 		FailingAssemblyNetCore.nunit = FailingAssemblyNetCore.nunit
 		GitReleaseManager.yaml = GitReleaseManager.yaml
 		LICENSE.txt = LICENSE.txt
+		NuGet.config = NuGet.config
 		nunit-project-loader.addins = nunit-project-loader.addins
 		nunit-project-loader.nuspec = nunit-project-loader.nuspec
 		PassingAssembly.nunit = PassingAssembly.nunit
@@ -43,7 +48,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".github", ".github", "{3298
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "workflows", "workflows", "{7250A27B-1B35-4A6A-B256-50155A2175ED}"
 	ProjectSection(SolutionItems) = preProject
-		.github\workflows\NUnitProjectLoader.CI.yml = .github\workflows\NUnitProjectLoader.CI.yml
+		.github\workflows\CI.yml = .github\workflows\CI.yml
+		.github\workflows\Release.yml = .github\workflows\Release.yml
 	EndProjectSection
 EndProject
 Global
