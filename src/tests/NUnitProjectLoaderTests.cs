@@ -42,7 +42,7 @@ namespace NUnit.Engine.Services.ProjectLoaders.Tests
         public void CheckExtension()
         {
             Assert.That(_loader.CanLoadFrom("dummy.nunit"));
-            Assert.False(_loader.CanLoadFrom("dummy.junk"));
+            Assert.That(_loader.CanLoadFrom("dummy.junk"), Is.False);
         }
 
         [Test]
@@ -54,7 +54,7 @@ namespace NUnit.Engine.Services.ProjectLoaders.Tests
 
                 Assert.That(project.ProjectPath, Is.EqualTo(file.Path));
                 Assert.That(project.ConfigNames.Count, Is.EqualTo(0));
-                Assert.Null(project.ActiveConfigName);
+                Assert.That(project.ActiveConfigName, Is.Null);
             }
         }
 
@@ -125,7 +125,7 @@ namespace NUnit.Engine.Services.ProjectLoaders.Tests
 
                 var projectDir = Path.GetDirectoryName(file.Path);
 
-                Assert.AreEqual(1, project.ConfigNames.Count);
+                Assert.That(project.ConfigNames.Count, Is.EqualTo(1));
 
                 TestPackage package1 = project.GetTestPackage("Debug");
                 Assert.That(package1.Settings.GetValueOrDefault(SettingDefinitions.PrivateBinPath), Is.EqualTo("bin_path_value"));
@@ -152,12 +152,12 @@ namespace NUnit.Engine.Services.ProjectLoaders.Tests
                 Assert.That(package1.Settings.GetValueOrDefault(SettingDefinitions.AutoBinPath), Is.EqualTo(true));
                 Assert.That(package1.Settings.GetValueOrDefault(SettingDefinitions.RequestedRuntimeFramework), Is.EqualTo("v2.0"));
 
-                Assert.AreEqual(
+                Assert.That(
                     Path.Combine(debugDir, "assembly1.dll"),
-                    package1.SubPackages[0].FullName);
-                Assert.AreEqual(
+                    Is.EqualTo(package1.SubPackages[0].FullName));
+                Assert.That(
                     Path.Combine(debugDir, "assembly2.dll"),
-                    package1.SubPackages[1].FullName);
+                    Is.EqualTo(package1.SubPackages[1].FullName));
 
                 TestPackage package2 = project.GetTestPackage("Release");
                 Assert.That(package2.Settings.GetValueOrDefault(SettingDefinitions.BasePath), Is.EqualTo(releaseDir));
@@ -165,12 +165,12 @@ namespace NUnit.Engine.Services.ProjectLoaders.Tests
                 Assert.That(package2.Settings.GetValueOrDefault(SettingDefinitions.RequestedRuntimeFramework), Is.EqualTo("v4.0"));
 
                 Assert.That(package2.SubPackages.Count, Is.EqualTo(2));
-                Assert.AreEqual(
+                Assert.That(
                     Path.Combine(releaseDir, "assembly1.dll"),
-                    package2.SubPackages[0].FullName);
-                Assert.AreEqual(
+                    Is.EqualTo(package2.SubPackages[0].FullName));
+                Assert.That(
                     Path.Combine(releaseDir, "assembly2.dll"),
-                    package2.SubPackages[1].FullName);
+                    Is.EqualTo(package2.SubPackages[1].FullName));
             }
         }
     }
