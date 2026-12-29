@@ -30,6 +30,14 @@ namespace NUnit.Engine.Services.ProjectLoaders.Tests
         }
 
         [Test]
+        public void ExtensionDoesNotRequireAHostVersion()
+        {
+            // HostVersion is compared with the runner, which has its own version numbers.
+            Assert.That(typeof(NUnitProjectLoader),
+                Has.Attribute<ExtensionAttribute>().With.Property("HostVersion").Null);
+        }
+
+        [Test]
         public void CheckExtensionPropertyAttribute()
         {
             Assert.That(typeof(NUnitProjectLoader),
